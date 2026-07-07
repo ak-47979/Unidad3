@@ -3,6 +3,8 @@ package ec.edu.uce;
 import java.time.LocalDate;
 
 import ec.edu.uce.aplication.service.FacturaService;
+import ec.edu.uce.aplication.service.FacturaServiceCompletableFuture;
+import ec.edu.uce.aplication.service.FacturaServiceParalelo;
 import ec.edu.uce.domain.model.Factura;
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
@@ -16,22 +18,33 @@ public class Main {
    public static class App implements QuarkusApplication{
     @Inject
         private FacturaService facturaService;
+        @Inject
+        private FacturaServiceParalelo facturaServiceParalelo;
+
+        @Inject
+        private FacturaServiceCompletableFuture facturaServiceCompletableFuture;
     @Override
     public int run(String... args) throws Exception {
         
+        String nombrehilo = Thread.currentThread().getName();
+        System.out.println("nombre el hilo ReporteService" + nombrehilo);
+        System.out.println("ID:" + Thread.currentThread().threadId());
 
-        System.out.println("prueba quarkus");
-       Factura factura = new Factura();
+        
+        Factura factura = new Factura();
         factura.setFecha(LocalDate.now());
         factura.setNumero("0001-0004");
         factura.setRuc("1753021564321564");
 
-        facturaService.guardar(factura);
-        Factura fac =facturaService.buscarId(1);
-        System.out.println(fac.toString());
+        //facturaService.guardarF(factura);
+        this.facturaServiceParalelo.guardar(factura);
+       //this.facturaServiceCompletableFuture.guardarF(factura);
+        
+        
+     
+       
         return 0;
 
-        
        
    }
 
