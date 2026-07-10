@@ -21,6 +21,8 @@ public ReporteServiceTarea(){
 
     @Override
     public void run() {
+        String nombreHilo = Thread.currentThread().getName();
+        System.out.println("nombre del hilo REPORTESERVICETAREA:" + nombreHilo);
         System.out.println(this.reporteService);
         this.reporteService.guardar(this.reporte);
     }

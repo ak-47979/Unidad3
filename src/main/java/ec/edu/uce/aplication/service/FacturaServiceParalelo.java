@@ -53,12 +53,11 @@ private FacturaRespositoryImpl facturaRespositoryImpl;
         repo.setFecha(LocalDate.now());       
        // this.reporteService.guardar(repo);
        //se envia a guardar el reporte a ejecutar en forma paralela
-       this.reporteServiceTarea.setReporte(repo);
+      this.reporteServiceTarea.setReporte(repo);
       // ReporteServiceTarea reporteServiceTarea = new ReporteServiceTarea(repo,reporteService);
-      
-       Future<?>  repoFuture= executorService.submit(reporteServiceTarea);
+      Future<?>  repoFuture= executorService.submit(reporteServiceTarea);
 
-   
+
 
 
        //-------------------------------

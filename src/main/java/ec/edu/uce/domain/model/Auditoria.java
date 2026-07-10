@@ -7,6 +7,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.Lob;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
 
@@ -15,15 +16,15 @@ import jakarta.persistence.Table;
 public class Auditoria {
 
     @Id
-    @SequenceGenerator(name = "seq_auditoria_generador", sequenceName = "seq_auditoria",allocationSize = 1)
-    @GeneratedValue(generator = "seq_auditoria_generador",strategy = GenerationType.IDENTITY)
+    @SequenceGenerator(name = "seq_auditoria_generador", sequenceName = "seq_auditoria", allocationSize = 1)
+    @GeneratedValue(generator = "seq_auditoria_generador", strategy = GenerationType.SEQUENCE)
     @Column(name = "audi_id")
     private Long id;
 
     @Column(name = "audi_nombre_metodo")
     private String nombreMetodo;
 
-    @Column(name = "audi_argumentos",length = 300)
+    @Column(name = "audi_argumentos", columnDefinition = "TEXT")
     private String argumentos;
 
     @Column(name = "audi_fecha_hora_ejecucion")
@@ -33,7 +34,7 @@ public class Auditoria {
     private Long tiempoEjecucionMs;
 
     // Getters y Setters
-    
+
     public Long getId() {
         return id;
     }
@@ -82,5 +83,5 @@ public class Auditoria {
         return "Auditoria [id=" + id + ", nombreMetodo=" + nombreMetodo + ", argumentos=" + argumentos
                 + ", fechaHoraEjecucion=" + fechaHoraEjecucion + ", tiempoEjecucionMs=" + tiempoEjecucionMs + "]";
     }
-    
+
 }
